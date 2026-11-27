@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Black Friday Ledger — every price checked today</title>
+<meta name="description" content="Black Friday and Cyber Monday deals, each with its store, sale price, usual price, discount, check time and an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="dateline">Friday 27 November 2026 · Black Friday · All prices in USD</p>
+  <h1>The Black Friday Ledger</h1>
+  <p class="tagline">Every price checked today. Every &ldquo;was&rdquo; price questioned.</p>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-label="Board totals"></section>
+
+  <form class="toolbar" id="toolbar" onsubmit="return false">
+    <label class="field field-search">
+      <span>Search deals</span>
+      <input id="search" type="search" placeholder="Try &ldquo;sony&rdquo; or &ldquo;tv&rdquo;" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Category</span>
+      <select id="category"></select>
+    </label>
+    <label class="field">
+      <span>Store</span>
+      <select id="store"></select>
+    </label>
+    <label class="field">
+      <span>Discount</span>
+      <select id="discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Verdict</span>
+      <select id="signal">
+        <option value="All">Any verdict</option>
+        <option value="new-low">New low</option>
+        <option value="strong">Strong price</option>
+        <option value="routine">Routine sale</option>
+        <option value="inflated">Inflated was</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Sort</span>
+      <select id="sort">
+        <option value="best">Best deal first</option>
+        <option value="discount">Biggest discount</option>
+        <option value="price-low">Lowest price</option>
+        <option value="price-high">Highest price</option>
+        <option value="saved">Most dollars saved</option>
+      </select>
+    </label>
+  </form>
+
+  <p class="count-line" id="count-line"></p>
+  <p class="compare-link"><a href="#/compare">Compare the same product at two stores &rarr;</a> <a href="#/" class="all-link">All deals</a></p>
+
+  <section id="compare-section" hidden>
+    <h2>Same product, two stores</h2>
+    <p class="section-note">Two listings of one product, side by side. The cheaper store wins — no loyalty points, no excuses.</p>
+    <div id="compare-box"></div>
+  </section>
+
+  <div class="grid" id="deal-grid"></div>
+</main>
+
+<footer class="method">
+  <h2>How this board is checked</h2>
+  <p id="checked-line"></p>
+  <ul>
+    <li><strong>New low</strong> — the lowest price the source reports for that product.</li>
+    <li><strong>Strong price</strong> — a real cut on a price the product actually sold at.</li>
+    <li><strong>Routine sale</strong> — a cut this product sees at most sale events; fine, not a bargain.</li>
+    <li><strong>Inflated was</strong> — the &ldquo;was&rdquo; is a reference or comp. value, not a price the item sold at. Judge the deal by the sale price alone.</li>
+  </ul>
+  <p>Apple&rsquo;s own Black Friday event is not a price cut: you pay full price and get a gift card of up to $300. On the MacBook Air M5, Amazon&rsquo;s $310 off and Best Buy&rsquo;s $250 off both beat Apple&rsquo;s $200 gift card.</p>
+  <p>Prices move fast and stock runs out; the store&rsquo;s own page is the final word. This board is static files only — no account, no tracking, no network request while you browse it.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
